@@ -24,10 +24,10 @@
 graph TD
     Client --> DB[Database Server]
     subgraph "Write Process"
-        DB -- 1. Append to Log --> WAL[WAL File on Disk]
-        WAL -- 2. After Log Write --> Memtable[In-Memory Data (e.g., Memtable)]
-        Memtable -- 3. Acknowledge --> Client
-        Memtable -- 4. Flushed Later --> DataFile[Main Data File on Disk]
+        DB -- 1.Append to Log --> WAL[WAL File on Disk]
+        WAL -- 2.After Log Write --> Memtable["In-Memory Data<br />(e.g., Memtable)"]
+        Memtable -- 3.Acknowledge --> Client
+        Memtable -- 4.Flushed Later --> DataFile[Main Data File on Disk]
     end
 ```
 
