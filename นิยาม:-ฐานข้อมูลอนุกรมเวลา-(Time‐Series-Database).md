@@ -171,9 +171,9 @@ graph TD
 
 ```mermaid
 graph TD
-    TSDB[(TSDB Server)] -- Scrapes data --> Target1[Target 1<br>(/metrics)]
-    TSDB -- Scrapes data --> Target2[Target 2<br>(/metrics)]
-    TSDB -- Scrapes data --> Target3[Target 3<br>(/metrics)]
+    TSDB[(TSDB Server)] -- Scrapes data --> Target1[Target 1]
+    TSDB -- Scrapes data --> Target2[Target 2]
+    TSDB -- Scrapes data --> Target3[Target 3]
 ```
 
 **ตัวอย่าง:** Prometheus
