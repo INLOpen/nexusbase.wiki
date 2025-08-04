@@ -67,7 +67,7 @@ L0 [File1, File2, File3, File4] + L1 [Overlapping Files] → **Merge & Compact**
 การตัดสินใจว่าจะเลือกไฟล์ใดมาทำการ Compaction เป็นหัวใจสำคัญที่ส่งผลต่อประสิทธิภาพของฐานข้อมูลโดยตรง กลยุทธ์ที่แตกต่างกันจะส่งผลต่อ Trade-off ระหว่าง **Write Amplification** และ **Read Amplification**
 
 > [!NOTE]
-> สำหรับคำอธิบายเชิงลึกเกี่ยวกับ Trade-off นี้ สามารถอ่านเพิ่มเติมได้ที่เอกสาร [Read vs. Write Amplification](./amplification_tradeoffs.md)
+> สำหรับคำอธิบายเชิงลึกเกี่ยวกับ Trade-off นี้ สามารถอ่านเพิ่มเติมได้ที่เอกสาร [Read vs. Write Amplification](./Read-vs.-Write-Amplification:-Trade‐off-หลักใน-LSM‐Tree)
 
 กลยุทธ์หลักๆ ที่ใช้กันมีดังนี้:
 
