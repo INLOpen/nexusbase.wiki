@@ -171,9 +171,9 @@ graph TD
 
 ```mermaid
 graph TD
-    TSDB[(TSDB Server)] -- Scrapes data --> Target1[Target 1]
-    TSDB -- Scrapes data --> Target2[Target 2]
-    TSDB -- Scrapes data --> Target3[Target 3]
+    TSDB[(TSDB Server)] -- Scrapes data --> Target1[Target 1<br>]
+    TSDB -- Scrapes data --> Target2[Target 2<br>]
+    TSDB -- Scrapes data --> Target3[Target 3<br>]
 ```
 
 **ตัวอย่าง:** Prometheus
@@ -355,6 +355,32 @@ from(bucket: "my-bucket")
   |> yield(name: "mean_cpu_usage")
 ```
 
-## 14. บทสรุป (Conclusion)
+## 14. การขยายระบบและความพร้อมใช้งานสูง (Scalability & High Availability)
+
+เมื่อนำ TSDB ไปใช้งานจริงในระดับ Production ความสามารถในการขยายระบบ (Scalability) และความพร้อมใช้งานสูง (High Availability - HA) เป็นสิ่งที่ขาดไม่ได้ เพื่อให้ระบบสามารถรองรับภาระงานที่เพิ่มขึ้นและทำงานได้อย่างต่อเนื่องแม้จะมีบางส่วนล่มไป
+
+### 14.1. Clustering และ Replication
+
+เพื่อป้องกันข้อมูลสูญหายและทำให้ระบบทำงานต่อได้เมื่อโหนดใดโหนดหนึ่งล่ม (Single Point of Failure) TSDB ส่วนใหญ่มักจะมีกลไก Clustering
+
+*   **Replication:** ข้อมูลที่ถูกเขียนเข้ามาจะถูกทำสำเนา (Replicate) ไปยังโหนดอื่นๆ ใน Cluster หากโหนดหลัก (Primary) ล่มไป โหนดสำรอง (Replica) ก็สามารถทำงานแทนได้ทันที
+*   **Quorum:** การเขียนหรืออ่านข้อมูลอาจต้องได้รับการยืนยันจากโหนดส่วนใหญ่ (Quorum) ใน Cluster เพื่อรับประกันความถูกต้องของข้อมูล (Consistency)
+*   **ตัวอย่าง:** InfluxDB Enterprise และ TimescaleDB (ในโหมด Multi-node) มีฟีเจอร์ Clustering ในตัว
+
+### 14.2. การขยายระบบสำหรับ Long-Term Storage และ Global View
+
+สำหรับ TSDB อย่าง Prometheus ซึ่งถูกออกแบบมาให้ทำงานแบบ Standalone การขยายระบบเพื่อเก็บข้อมูลระยะยาวและ Query ข้อมูลจากหลายๆ Cluster พร้อมกัน (Global Query View) มักจะต้องอาศัยเครื่องมืออื่นเข้ามาช่วย
+
+*   **แนวคิด:** Prometheus แต่ละตัวจะทำหน้าที่เก็บข้อมูลในระยะสั้น (เช่น 15-30 วัน) และส่งต่อข้อมูล (Remote Write) ไปยังระบบจัดเก็บส่วนกลางที่ออกแบบมาเพื่อการนี้โดยเฉพาะ
+*   **เครื่องมือยอดนิยม:**
+    *   **Thanos:** ทำงานคู่กับ Prometheus โดยดึงข้อมูลจาก Prometheus และจัดเก็บลงใน Object Storage (เช่น S3) ได้โดยตรง ทำให้สามารถ Query ข้อมูลย้อนหลังได้ไม่จำกัดและมองเห็นข้อมูลจากทุก Cluster
+    *   **Cortex / Grafana Mimir:** เป็นโซลูชันที่รับข้อมูลผ่านทาง `remote_write` ของ Prometheus และจัดเก็บข้อมูลในรูปแบบของตัวเอง มีความสามารถในการทำ Clustering และ Query ข้อมูลขนาดใหญ่ได้อย่างมีประสิทธิภาพ
+
+### 14.3. การกระจายภาระงาน (Load Balancing)
+
+*   **Ingestion Load Balancing:** สำหรับสถาปัตยกรรมแบบ Push-based เราสามารถใช้ Load Balancer ทั่วไป (เช่น Nginx, HAProxy) เพื่อกระจายภาระการเขียนข้อมูลไปยังโหนดต่างๆ ใน Cluster ได้
+*   **Query Load Balancing:** ในทำนองเดียวกัน สามารถใช้ Load Balancer เพื่อกระจายภาระการ Query ไปยังโหนดที่สามารถอ่านข้อมูลได้ เพื่อไม่ให้ภาระงานไปกระจุกอยู่ที่โหนดเดียว
+
+## 15. บทสรุป (Conclusion)
 
 ฐานข้อมูลอนุกรมเวลา (TSDB) ไม่ได้เป็นเพียงฐานข้อมูลประเภทหนึ่ง แต่เป็นเครื่องมือที่ถูกสร้างขึ้นมาโดยเฉพาะเพื่อแก้ปัญหาความท้าทายของการจัดการข้อมูลที่เกิดขึ้นอย่างต่อเนื่องและมีปริมาณมหาศาล การทำความเข้าใจในแนวคิดหลัก เช่น โครงสร้างข้อมูล, กลไกการบีบอัด, การจัดการวงจรชีวิตข้อมูล, และความท้าทายอย่าง High Cardinality จะช่วยให้สามารถเลือก, ออกแบบ, และใช้งาน TSDB ได้อย่างเต็มประสิทธิภาพ ซึ่งเป็นรากฐานสำคัญของระบบ Monitoring, IoT, และแอปพลิเคชันที่ขับเคลื่อนด้วยข้อมูลในยุคปัจจุบัน
