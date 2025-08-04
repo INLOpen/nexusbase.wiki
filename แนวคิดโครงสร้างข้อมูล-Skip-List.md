@@ -22,16 +22,16 @@ Skip List ประกอบด้วยรายการโยง (Linked List
 
 ```mermaid
 graph LR
-    subgraph Level 3
+    subgraph "Level 3"
         H3(Head) --> N21_L3(21) --> N58_L3(58) --> T3(Tail)
     end
-    subgraph Level 2
+    subgraph "Level 2"
         H2(Head) --> N9_L2(9) --> N21_L2(21) --> N44_L2(44) --> N58_L2(58) --> T2(Tail)
     end
-    subgraph Level 1
+    subgraph "Level 1"
         H1(Head) --> N9_L1(9) --> N17_L1(17) --> N21_L1(21) --> N32_L1(32) --> N44_L1(44) --> N58_L1(58) --> N71_L1(71) --> T1(Tail)
     end
-    subgraph Level 0 (All elements)
+    subgraph "Level 0 (All elements)"
         H0(Head) --> N9(9) --> N17(17) --> N21(21) --> N25(25) --> N32(32) --> N44(44) --> N50(50) --> N58(58) --> N71(71) --> N80(80) --> T0(Tail)
     end
 
