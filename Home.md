@@ -2,6 +2,7 @@
 ## ทั่วไป
 - [ประเภทของการสำรองข้อมูล](./ประเภทของการสำรองข้อมูล-(Types-of-Data-Backup))
 - [เปรียบเทียบ: การสำรองข้อมูล (Backup) กับ สแนปช็อต (Snapshot)](./เปรียบเทียบ:-การสำรองข้อมูล-(Backup)-กับ-สแนปช็อต-(Snapshot))
+- [Skip List](./แนวคิดโครงสร้างข้อมูล-Skip-List)
 - [Write-Ahead Log (WAL)](./Write‐Ahead-Log-(WAL))
 
 ## Time-Series Database
