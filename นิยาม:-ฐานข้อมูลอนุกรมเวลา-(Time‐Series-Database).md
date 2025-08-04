@@ -271,13 +271,11 @@ TSDB แต่ละตัวมีวิธี υλοποίηση (implement) �
 *   **Cardinality (คาร์ดินัลลิตี้):** หมายถึงจำนวนของอนุกรม (Series) ที่ไม่ซ้ำกันทั้งหมดในฐานข้อมูล (จำนวนการรวมกันที่เป็นไปได้ของ Metric Name และชุดของ Tags) ระบบที่มี Cardinality สูง (High Cardinality) อาจส่งผลกระทบต่อประสิทธิภาพการทำงานและการใช้หน่วยความจำของ TSDB ได้
 
 ## 12. ความท้าทาย: High Cardinality
-
 **High Cardinality** คือสถานการณ์ที่จำนวนของอนุกรม (Series) ที่ไม่ซ้ำกันในฐานข้อมูลมีจำนวนสูงมาก (อาจถึงหลักล้านหรือหลายสิบล้าน) ซึ่งเป็นหนึ่งในปัญหาที่ท้าทายที่สุดสำหรับ TSDB และมักเป็นสาเหตุหลักของปัญหาด้านประสิทธิภาพ
-## 12. ความท้าทาย: High Cardinality
+
 ### 12.1. ตัวอย่างที่ทำให้เกิด High Cardinality
 
 ลองจินตนาการถึงระบบ Monitoring สำหรับแอปพลิเคชันที่มีผู้ใช้งานจำนวนมาก
-### 12.1. ตัวอย่างที่ทำให้เกิด High Cardinality
 *   **Metric:** `http_requests_total` (จำนวนคำขอ HTTP ทั้งหมด)
 
 *   **กรณี Low Cardinality (จัดการได้ง่าย):**
@@ -320,3 +318,43 @@ TSDB แต่ละตัวมีวิธี υλοποίηση (implement) �
 3.  **ใช้ Recording Rules หรือ Continuous Queries:**
     *   ใช้ฟีเจอร์ของ TSDB (เช่น Recording Rules ใน Prometheus) เพื่อสร้าง Metric ใหม่ที่มี Cardinality ต่ำกว่าจาก Metric เดิมที่มี Cardinality สูง
     *   ตัวอย่าง: สร้าง Metric `http_requests_total:by_pod` โดยการรวมข้อมูลจาก `http_requests_total` และตัด Tag ที่ไม่จำเป็นอย่าง `client_ip` ออกไป แล้วใช้ Metric ใหม่นี้ในการสร้าง Dashboard
+
+## 13. ตัวอย่างภาษา Query (Query Language Examples)
+
+เพื่อให้เห็นภาพความแตกต่างในการใช้งานจริง นี่คือตัวอย่างการ Query "ค่าเฉลี่ยการใช้งาน CPU ของ `server-a` ในช่วง 1 ชั่วโมงที่ผ่านมา โดยแบ่งเป็นช่วงละ 5 นาที" ด้วยภาษาต่างๆ
+
+### SQL (สำหรับ TimescaleDB)
+
+```sql
+SELECT
+  time_bucket('5 minutes', time) AS five_min,
+  avg(value)
+FROM metrics
+WHERE
+  name = 'cpu_usage' AND
+  tags->>'host' = 'server-a' AND
+  time > NOW() - INTERVAL '1 hour'
+GROUP BY five_min
+ORDER BY five_min;
+```
+
+### PromQL (สำหรับ Prometheus)
+
+```promql
+avg_over_time(cpu_usage{host="server-a"}[5m])
+```
+*(หมายเหตุ: PromQL มีแนวคิดที่แตกต่างออกไป โดยจะคำนวณค่าเฉลี่ยในช่วง 5 นาทีที่ผ่านมา ณ ทุกๆ step ของการ query ในช่วง 1 ชั่วโมง)*
+
+### Flux (สำหรับ InfluxDB v2+)
+
+```flux
+from(bucket: "my-bucket")
+  |> range(start: -1h)
+  |> filter(fn: (r) => r._measurement == "cpu_usage" and r.host == "server-a")
+  |> aggregateWindow(every: 5m, fn: mean, createEmpty: false)
+  |> yield(name: "mean_cpu_usage")
+```
+
+## 14. บทสรุป (Conclusion)
+
+ฐานข้อมูลอนุกรมเวลา (TSDB) ไม่ได้เป็นเพียงฐานข้อมูลประเภทหนึ่ง แต่เป็นเครื่องมือที่ถูกสร้างขึ้นมาโดยเฉพาะเพื่อแก้ปัญหาความท้าทายของการจัดการข้อมูลที่เกิดขึ้นอย่างต่อเนื่องและมีปริมาณมหาศาล การทำความเข้าใจในแนวคิดหลัก เช่น โครงสร้างข้อมูล, กลไกการบีบอัด, การจัดการวงจรชีวิตข้อมูล, และความท้าทายอย่าง High Cardinality จะช่วยให้สามารถเลือก, ออกแบบ, และใช้งาน TSDB ได้อย่างเต็มประสิทธิภาพ ซึ่งเป็นรากฐานสำคัญของระบบ Monitoring, IoT, และแอปพลิเคชันที่ขับเคลื่อนด้วยข้อมูลในยุคปัจจุบัน
