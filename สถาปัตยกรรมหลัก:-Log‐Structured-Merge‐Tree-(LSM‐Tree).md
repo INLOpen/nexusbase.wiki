@@ -1,5 +1,3 @@
-# สถาปัตยกรรมหลัก: Log-Structured Merge-Tree (LSM-Tree)
-
 ## 1. บทนำ (Introduction)
 
 หัวใจของ NexusBase คือสถาปัตยกรรมแบบ Log-Structured Merge-Tree (LSM-Tree) ซึ่งเป็นโครงสร้างที่ถูกออกแบบมาเพื่อรองรับปริมาณการเขียนข้อมูลจำนวนมหาศาล (High Write Throughput) ซึ่งเป็นคุณสมบัติที่สำคัญอย่างยิ่งสำหรับฐานข้อมูลอนุกรมเวลา (Time Series Database)
