@@ -1,1 +1,3 @@
-Welcome to the nexusbase wiki!
+# สารบัญ
+- [สถาปัตยกรรมของ Nexusbase](./%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%9B%E0%B8%B1%E0%B8%95%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-NexusBase)
+- [สถาปัตยกรรมหลัก: Log‐Structured Merge‐Tree (LSM‐Tree)](./%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%9B%E0%B8%B1%E0%B8%95%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81:-Log%E2%80%90Structured-Merge%E2%80%90Tree-(LSM%E2%80%90Tree))
