@@ -384,3 +384,10 @@ from(bucket: "my-bucket")
 ## 15. บทสรุป (Conclusion)
 
 ฐานข้อมูลอนุกรมเวลา (TSDB) ไม่ได้เป็นเพียงฐานข้อมูลประเภทหนึ่ง แต่เป็นเครื่องมือที่ถูกสร้างขึ้นมาโดยเฉพาะเพื่อแก้ปัญหาความท้าทายของการจัดการข้อมูลที่เกิดขึ้นอย่างต่อเนื่องและมีปริมาณมหาศาล การทำความเข้าใจในแนวคิดหลัก เช่น โครงสร้างข้อมูล, กลไกการบีบอัด, การจัดการวงจรชีวิตข้อมูล, และความท้าทายอย่าง High Cardinality จะช่วยให้สามารถเลือก, ออกแบบ, และใช้งาน TSDB ได้อย่างเต็มประสิทธิภาพ ซึ่งเป็นรากฐานสำคัญของระบบ Monitoring, IoT, และแอปพลิเคชันที่ขับเคลื่อนด้วยข้อมูลในยุคปัจจุบัน
+
+Reference:
+- Pelkonen, Tuomas, et al. "Gorilla: A fast, scalable, in-memory time series database." Proceedings of the VLDB Endowment, vol. 8, no. 12, 2015, pp. 1816–1827.
+- The Prometheus Authors. Prometheus Documentation. https://prometheus.io/docs/. Accessed 5 August 2025.
+- The InfluxData Team. InfluxDB Documentation. https://docs.influxdata.com/. Accessed 5 August 2025.
+- The Timescale Team. TimescaleDB Documentation. https://docs.timescale.com/. Accessed 5 August 2025.
+- The Grafana Labs Team. Grafana Documentation. https://grafana.com/docs/. Accessed 5 August 2025.
