@@ -68,6 +68,3 @@ Roaring Bitmap เป็นโครงสร้างข้อมูลที�
 ## 5. สรุป
 
 สำหรับระบบ Time-Series Database ที่ต้องจัดการกับ Series นับล้านและรองรับการ Query ที่ซับซ้อนด้วย Tag หลายเงื่อนไข **Roaring Bitmap เป็นตัวเลือกที่เหนือกว่า Inverted Index แบบปกติอย่างชัดเจน** ทั้งในด้านการใช้หน่วยความจำ, พื้นที่จัดเก็บ, และที่สำคัญที่สุดคือความเร็วในการประมวลผล Query ซึ่งเป็นหัวใจหลักของประสิทธิภาพในการค้นหาข้อมูล
-
-Reference:
-- Lemire, Daniel, Owen Kaser, and Kamel Aouiche. "Better together: On-the-fly multi-dimensional bitmap compression." Proceedings of the VLDB Endowment, vol. 7, no. 11, 2014, pp. 935–941.
