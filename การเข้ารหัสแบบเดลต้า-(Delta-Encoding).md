@@ -67,3 +67,5 @@
 *   **เพิ่มประสิทธิภาพ I/O:** เมื่อข้อมูลมีขนาดเล็กลง การอ่านและเขียนข้อมูลจากดิสก์ก็จะใช้เวลาน้อยลงและใช้ Bandwidth น้อยลง
 *   **เหมาะกับธรรมชาติของข้อมูล:** ข้อมูลอนุกรมเวลามีแนวโน้มที่ค่าจะเปลี่ยนแปลงอย่างค่อยเป็นค่อยไปและมีช่วงเวลาที่ค่อนข้างสม่ำเสมอ ซึ่งเป็นเงื่อนไขในอุดมคติสำหรับเทคนิค Delta Encoding
 
+Reference: 
+- Pelkonen, Tuomas, et al. "Gorilla: A fast, scalable, in-memory time series database." Proceedings of the VLDB Endowment, vol. 8, no. 12, 2015, pp. 1816-1827.[https://www.vldb.org/pvldb/vol8/p1816-teller.pdf](https://www.vldb.org/pvldb/vol8/p1816-teller.pdf)
