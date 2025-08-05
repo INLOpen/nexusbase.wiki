@@ -252,7 +252,7 @@ graph LR
 
 ### 10.4. กลไกการทำงานเบื้องหลัง (Underlying Mechanisms)
 
-TSDB แต่ละตัวมีวิธี υλοποίηση (implement) แนวคิดเหล่านี้แตกต่างกันไป:
+TSDB แต่ละตัวมีวิธี implement แนวคิดเหล่านี้แตกต่างกันไป:
 - **InfluxDB:** ใช้ **Continuous Queries** ในการทำ Downsampling และ **Retention Policies** ในการลบข้อมูล
 - **TimescaleDB:** ใช้ **Continuous Aggregates** (คล้าย Materialized View) และนโยบายการย้ายข้อมูลระหว่าง Tablespaces หรือการบีบอัดข้อมูลเก่า
 
