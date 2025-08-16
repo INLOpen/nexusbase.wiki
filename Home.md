@@ -30,6 +30,7 @@
 - [กลไก Checkpointing และการลบ WAL](./กลไก-Checkpointing-และการลบ-WAL)
 - [รูปแบบการออกแบบ: Iterator Pattern](./รูปแบบการออกแบบ:-Iterator-Pattern)
 - [ระบบ Hook และ Callback](./เอกสารสถาปัตยกรรม:-ระบบ-Hook-และ-Callback-สำหรับ-NexusBase)
+- [การออกแบบไฟล์ Snapshot (.nbb) เพื่อรองรับ Partial Restore](./การออกแบบไฟล์-Snapshot-(.nbb)-เพื่อรองรับ-Partial-Restore)
 
 ## Advance
 - [Memory Mapped Files (mmap)](./Memory‐Mapped-Files-(mmap))
