@@ -91,4 +91,4 @@ Skip List เป็นโครงสร้างข้อมูลที่ไ�
 *   **ตัวอย่าง:** LevelDB, RocksDB, Redis (Sorted Sets), Cassandra
 
 Reference:
-- Pugh, William. "Skip Lists: A Probabilistic Alternative to Balanced Trees." Communications of the ACM, vol. 33, no. 6, 1990, pp. 668-676.
+- Pugh, William. ["Skip Lists: A Probabilistic Alternative to Balanced Trees."](https://dl.acm.org/doi/10.1145/78973.78977) Communications of the ACM, vol. 33, no. 6, 1990, pp. 668-676.
