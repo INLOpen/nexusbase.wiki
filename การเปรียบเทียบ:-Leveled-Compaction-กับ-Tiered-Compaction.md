@@ -23,16 +23,16 @@
 
 ```mermaid
 graph TD
-    subgraph Leveled Compaction
+    subgraph "Leveled Compaction"
         direction LR
-        subgraph Level 0 (Overlapping)
+        subgraph "Level 0 (Overlapping)"
             L0_T1("T1 [a-e]")
             L0_T2("T2 [c-g]")
         end
-        subgraph Level 1 (Sorted, Non-overlapping)
+        subgraph "Level 1 (Sorted, Non-overlapping)"
             L1_T1("T3 [a-d]") --> L1_T2("T4 [e-h]") --> L1_T3("T5 [i-m]")
         end
-        subgraph Level 2 (Sorted, Non-overlapping)
+        subgraph "Level 2 (Sorted, Non-overlapping)"
             L2_T1("T6 [a-f]") --> L2_T2("T7 [g-p]")
         end
     end
@@ -65,18 +65,18 @@ graph TD
 
 ```mermaid
 graph TD
-    subgraph Tiered Compaction
+    subgraph "Tiered Compaction"
         direction LR
-        subgraph Tier 1 (Size: ~10MB, Overlapping)
+        subgraph "Tier 1 (Size: ~10MB, Overlapping)"
             T1_T1("T1 [a-e]")
             T1_T2("T2 [c-g]")
             T1_T3("T3 [b-f]")
         end
-        subgraph Tier 2 (Size: ~40MB, Overlapping)
+        subgraph "Tier 2 (Size: ~40MB, Overlapping)"
             T2_T1("T4 [a-k]")
             T2_T2("T5 [d-p]")
         end
-        subgraph Tier 3 (Size: ~160MB, Overlapping)
+        subgraph "Tier 3 (Size: ~160MB, Overlapping)"
             T3_T1("T6 [a-z]")
         end
     end
