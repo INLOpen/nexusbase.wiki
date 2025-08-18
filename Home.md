@@ -28,6 +28,7 @@
 - [แนวคิดการทำ Compaction](./แนวคิดการทำ-Compaction)
 - [กระบวนการ Compaction เชิงลึก (A Deep Dive into Compaction)](./กระบวนการ-Compaction-เชิงลึก-(A-Deep-Dive-into-Compaction))
 - [การเปรียบเทียบ: Leveled Compaction กับ Tiered Compaction](./การเปรียบเทียบ:-Leveled-Compaction-กับ-Tiered-Compaction)
+- [การปรับจูนกลยุทธ์ Compaction: tombstoneWeight vs. overlapWeight](./การปรับจูนกลยุทธ์-Compaction:-tombstoneWeight-vs.-overlapWeight)
 - [การควบคุม Concurrency ใน Compaction ด้วย Semaphore](./การควบคุม-Concurrency-ใน-Compaction-ด้วย-Semaphore)
 - [กลไก Checkpointing และการลบ WAL](./กลไก-Checkpointing-และการลบ-WAL)
 - [รูปแบบการออกแบบ: Iterator Pattern](./รูปแบบการออกแบบ:-Iterator-Pattern)
