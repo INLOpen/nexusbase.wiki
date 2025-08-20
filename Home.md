@@ -31,6 +31,7 @@
 - [การปรับจูนกลยุทธ์ Compaction: tombstoneWeight vs. overlapWeight](./การปรับจูนกลยุทธ์-Compaction:-tombstoneWeight-vs.-overlapWeight)
 - [การควบคุม Concurrency ใน Compaction ด้วย Semaphore](./การควบคุม-Concurrency-ใน-Compaction-ด้วย-Semaphore)
 - [กลไก Checkpointing และการลบ WAL](./กลไก-Checkpointing-และการลบ-WAL)
+- [การทำ Data Replication ด้วย WAL (Write-Ahead Log)](./แนวคิด:-การทำ-Data-Replication-ด้วย-WAL-(Write‐Ahead-Log))
 - [รูปแบบการออกแบบ: Iterator Pattern](./รูปแบบการออกแบบ:-Iterator-Pattern)
 - [ระบบ Hook และ Callback](./เอกสารสถาปัตยกรรม:-ระบบ-Hook-และ-Callback-สำหรับ-NexusBase)
 - [การออกแบบไฟล์ Snapshot (.nbb) เพื่อรองรับ Partial Restore](./การออกแบบไฟล์-Snapshot-(.nbb)-เพื่อรองรับ-Partial-Restore)
